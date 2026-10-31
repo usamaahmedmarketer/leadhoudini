@@ -3,38 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Marketing Scorecard | Leadhoudini</title>
-<meta name="description" content="Score your business's marketing in 2 minutes. Get an instant audit and personalized action plan.">
+<title>Free Med Spa Marketing Scorecard: Get Your Score in 2 Minutes | LeadHoudini</title>
+<meta name="description" content="Answer 8 quick questions and get an instant marketing score plus a personalized action plan showing where your clinic is losing booked appointments.">
+<link rel="canonical" href="https://www.leadhoudini.com/scorecard">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeadHoudini">
+<meta property="og:title" content="Free Med Spa Marketing Scorecard: Get Your Score in 2 Minutes | LeadHoudini">
+<meta property="og:description" content="Answer 8 quick questions and get an instant marketing score plus a personalized action plan showing where your clinic is losing booked appointments.">
+<meta property="og:url" content="https://www.leadhoudini.com/scorecard">
+<meta property="og:image" content="https://www.leadhoudini.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Med Spa Marketing Scorecard: Get Your Score in 2 Minutes | LeadHoudini">
+<meta name="twitter:description" content="Answer 8 quick questions and get an instant marketing score plus a personalized action plan showing where your clinic is losing booked appointments.">
+<meta name="twitter:image" content="https://www.leadhoudini.com/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.fade-up{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <nav class="main-nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">LEAD<span class="logo-accent">HOUDINI</span></a>
+    <a href="/" class="nav-logo">LEAD<span class="logo-accent">HOUDINI</span></a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="expertise.html">Expertise</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="scorecard.html" class="active">Free Scorecard</a></li>
-      <li><a href="framework.html">Our Framework</a></li>
+      <li><a href="/">Home</a></li>
+      <li><a href="/expertise">Expertise</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li><a href="/scorecard" class="active">Free Scorecard</a></li>
+      <li><a href="/framework">Our Framework</a></li>
     </ul>
-    <a href="contact.html" class="nav-cta">Book a Call</a>
-    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <a href="/contact" class="nav-cta">Book a Call</a>
+    <button class="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<div class="mobile-menu"><a href="index.html">Home</a><a href="expertise.html">Expertise</a><a href="pricing.html">Pricing</a><a href="scorecard.html">Free Scorecard</a><a href="framework.html">Our Framework</a><a href="contact.html" class="mob-cta">Book a Call</a></div>
+<div class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/expertise">Expertise</a><a href="/pricing">Pricing</a><a href="/scorecard">Free Scorecard</a><a href="/framework">Our Framework</a><a href="/contact" class="mob-cta">Book a Call</a></div>
 
-<div class="page-body">
+<main id="main" class="page-body">
 
 <div class="page-hero"><div class="page-hero-glow"></div><div class="page-hero-inner">
-  <div class="page-breadcrumb"><a href="index.html">Home</a> / Free Scorecard</div>
+  <div class="page-breadcrumb"><a href="/">Home</a> / Free Scorecard</div>
   <h1 class="page-title fade-up">How Healthy Is Your<br><span class="accent">Marketing?</span></h1>
   <p class="page-desc fade-up">Answer 8 quick questions and get an instant score — plus a personalized action plan showing exactly where you're leaving booked appointments on the table.</p>
   <div style="display:flex;gap:2rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap">
@@ -49,7 +64,8 @@
     <div id="scorecard" class="scorecard-wrap fade-up">
 
       <!-- Progress -->
-      <div class="sc-progress"><div class="sc-progress-bar"></div></div>
+      <div class="sc-progress" role="progressbar" aria-label="Scorecard progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="sc-progress-bar"></div></div>
+      <div id="sc-live" class="sr-only" aria-live="polite"></div>
 
       <!-- Q1 -->
       <div class="sc-step active" data-q="q1">
@@ -105,12 +121,12 @@
 
       <!-- Q5 -->
       <div class="sc-step" data-q="q5">
-        <div class="sc-question">Do you track where your leads and customers come from?</div>
-        <div class="sc-hint">Can you tell which marketing channel brought in your last 10 customers?</div>
+        <div class="sc-question">Do you track where your leads and patients come from?</div>
+        <div class="sc-hint">Can you tell which marketing channel brought in your last 10 patients?</div>
         <div class="sc-options">
           <div class="sc-option" data-val="3"><div class="sc-radio"></div>Yes — we track every lead source and cost per lead</div>
           <div class="sc-option" data-val="2"><div class="sc-radio"></div>We have some tracking but it's not complete</div>
-          <div class="sc-option" data-val="1"><div class="sc-radio"></div>We ask customers how they found us, but nothing formal</div>
+          <div class="sc-option" data-val="1"><div class="sc-radio"></div>We ask patients how they found us, but nothing formal</div>
           <div class="sc-option" data-val="0"><div class="sc-radio"></div>No tracking at all</div>
         </div>
         <div class="sc-nav"><button class="sc-back">← Back</button><span class="sc-counter">5 of 8</span><button class="btn-main sc-next">Next →</button></div>
@@ -131,8 +147,8 @@
 
       <!-- Q7 -->
       <div class="sc-step" data-q="q7">
-        <div class="sc-question">Do you have a system to re-engage past customers?</div>
-        <div class="sc-hint">Email, SMS, or retargeting campaigns to bring back previous customers.</div>
+        <div class="sc-question">Do you have a system to re-engage past patients?</div>
+        <div class="sc-hint">Email, SMS, or retargeting campaigns to bring back previous patients.</div>
         <div class="sc-options">
           <div class="sc-option" data-val="3"><div class="sc-radio"></div>Yes — automated email/SMS sequences and retargeting</div>
           <div class="sc-option" data-val="2"><div class="sc-radio"></div>We send occasional emails or texts</div>
@@ -160,12 +176,14 @@
         <h3 style="font-family:var(--font-head);font-size:1.4rem;font-weight:800;margin-bottom:.5rem;letter-spacing:-.5px">Almost there — enter your details to see your score</h3>
         <p style="font-size:14px;color:var(--muted);margin-bottom:1.5rem">We'll send your full scorecard breakdown and personalized recommendations to your email.</p>
         <div class="field-wrap">
-          <label for="sc-name">Name <span style="color:#e53e3e">*</span></label>
-          <input id="sc-name" name="sc-name" type="text" placeholder="Your name" required>
+          <label for="sc-name">Name <span class="req" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input id="sc-name" name="sc-name" type="text" placeholder="Your name" aria-describedby="err-sc-name" required>
+          <div class="field-error" id="err-sc-name" aria-live="polite"></div>
         </div>
         <div class="field-wrap">
-          <label for="sc-email">Email <span style="color:#e53e3e">*</span></label>
-          <input id="sc-email" name="sc-email" type="email" placeholder="you@yourbusiness.com" required>
+          <label for="sc-email">Email <span class="req" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input id="sc-email" name="sc-email" type="email" placeholder="you@yourbusiness.com" aria-describedby="err-sc-email" required>
+          <div class="field-error" id="err-sc-email" aria-live="polite"></div>
         </div>
         <div class="field-wrap">
           <label for="sc-phone">Phone <span style="font-size:11px;color:var(--muted)">(optional)</span></label>
@@ -193,7 +211,7 @@
         <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)">
           <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;margin-bottom:.5rem">Want us to close these gaps for you?</h3>
           <p style="font-size:14px;color:var(--muted);margin-bottom:1.5rem">Book a strategy call. We'll walk through your scorecard, show you exactly how we'd fix the weak spots, and whether we're a fit.</p>
-          <a href="contact.html?from=scorecard" class="btn-main" style="width:100%;justify-content:center">Book a Strategy Call →</a>
+          <a href="/contact?from=scorecard" class="btn-main" style="width:100%;justify-content:center">Book a Strategy Call →</a>
         </div>
       </div>
 
@@ -201,22 +219,22 @@
   </div>
 </section>
 
-</div>
+</main>
 
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-col footer-brand">
-      <a href="index.html" class="nav-logo">LEAD<span class="logo-accent">HOUDINI</span></a>
+      <a href="/" class="nav-logo">LEAD<span class="logo-accent">HOUDINI</span></a>
       <p>Done-for-you patient acquisition systems for med spas and aesthetic clinics across the United States.</p>
-      <div class="footer-social"><a href="https://www.instagram.com/usamaahmedclinicmarketer/" target="_blank" rel="noopener" aria-label="Leadhoudini on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/profile.php?id=61588510712652" target="_blank" rel="noopener" aria-label="Leadhoudini on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a></div>
+      <div class="footer-social"><a href="https://www.instagram.com/usamaahmedclinicmarketer/" target="_blank" rel="noopener" aria-label="LeadHoudini on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/profile.php?id=61588510712652" target="_blank" rel="noopener" aria-label="LeadHoudini on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a></div>
     </div>
-    <div class="footer-col"><h4>Company</h4><a href="expertise.html">Expertise</a><a href="pricing.html">Pricing</a><a href="framework.html">Our Framework</a><a href="contact.html">Contact</a></div>
-    <div class="footer-col"><h4>Expertise</h4><a href="expertise.html">Meta Ads</a><a href="expertise.html">Google Ads</a><a href="expertise.html">SEO</a><a href="expertise.html">Appointment Settlement</a><a href="expertise.html">Landing Pages</a></div>
-    <div class="footer-col"><h4>Get in Touch</h4><a href="mailto:usamaahmed@leadhoudini.com">usamaahmed@leadhoudini.com</a><a href="contact.html">Book a Call</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="/expertise">Expertise</a><a href="/pricing">Pricing</a><a href="/framework">Our Framework</a><a href="/contact">Contact</a></div>
+    <div class="footer-col"><h4>Expertise</h4><a href="/expertise">Meta Ads</a><a href="/expertise">Google Ads</a><a href="/expertise">SEO</a><a href="/expertise">Appointment Setting</a><a href="/expertise">Landing Pages</a></div>
+    <div class="footer-col"><h4>Get in Touch</h4><a href="mailto:usamaahmed@leadhoudini.com">usamaahmed@leadhoudini.com</a><a href="/contact">Book a Call</a></div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">© 2026 Leadhoudini · All rights reserved.</div>
-    <div class="footer-bottom-links"><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+    <div class="footer-copy">© 2026 LeadHoudini · All rights reserved.</div>
+    <div class="footer-bottom-links"><a href="/contact">Contact</a><a href="/privacy">Privacy</a></div>
   </div>
 </footer>
 <script src="script.js"></script>

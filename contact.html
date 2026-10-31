@@ -3,38 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Book a Strategy Call | Leadhoudini</title>
-<meta name="description" content="Tell us about your business. We'll come back with a custom lead generation plan.">
+<title>Book a Free Strategy Call for Your Clinic | LeadHoudini</title>
+<meta name="description" content="Book a free strategy call and see how LeadHoudini can bring your med spa or aesthetic clinic 15+ qualified patients a month.">
+<link rel="canonical" href="https://www.leadhoudini.com/contact">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeadHoudini">
+<meta property="og:title" content="Book a Free Strategy Call for Your Clinic | LeadHoudini">
+<meta property="og:description" content="Book a free strategy call and see how LeadHoudini can bring your med spa or aesthetic clinic 15+ qualified patients a month.">
+<meta property="og:url" content="https://www.leadhoudini.com/contact">
+<meta property="og:image" content="https://www.leadhoudini.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Book a Free Strategy Call for Your Clinic | LeadHoudini">
+<meta name="twitter:description" content="Book a free strategy call and see how LeadHoudini can bring your med spa or aesthetic clinic 15+ qualified patients a month.">
+<meta name="twitter:image" content="https://www.leadhoudini.com/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.fade-up{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <nav class="main-nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">LEAD<span class="logo-accent">HOUDINI</span></a>
+    <a href="/" class="nav-logo">LEAD<span class="logo-accent">HOUDINI</span></a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="expertise.html">Expertise</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="scorecard.html">Free Scorecard</a></li>
-      <li><a href="framework.html">Our Framework</a></li>
+      <li><a href="/">Home</a></li>
+      <li><a href="/expertise">Expertise</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li><a href="/scorecard">Free Scorecard</a></li>
+      <li><a href="/framework">Our Framework</a></li>
     </ul>
-    <a href="contact.html" class="nav-cta">Book a Call</a>
-    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <a href="/contact" class="nav-cta">Book a Call</a>
+    <button class="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<div class="mobile-menu"><a href="index.html">Home</a><a href="expertise.html">Expertise</a><a href="pricing.html">Pricing</a><a href="scorecard.html">Free Scorecard</a><a href="framework.html">Our Framework</a><a href="contact.html" class="mob-cta">Book a Call</a></div>
+<div class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/expertise">Expertise</a><a href="/pricing">Pricing</a><a href="/scorecard">Free Scorecard</a><a href="/framework">Our Framework</a><a href="/contact" class="mob-cta">Book a Call</a></div>
 
-<div class="page-body">
+<main id="main" class="page-body">
 
 <div class="page-hero"><div class="page-hero-glow"></div><div class="page-hero-inner">
-  <div class="page-breadcrumb"><a href="index.html">Home</a> / Contact</div>
+  <div class="page-breadcrumb"><a href="/">Home</a> / Contact</div>
   <h1 class="page-title fade-up">Let's Build Your<br><span class="accent">Lead Pipeline</span></h1>
   <p class="page-desc fade-up">Tell us about your business and what you're looking for. We'll come back with a tailored plan to fill your calendar.</p>
 </div></div>
@@ -46,12 +61,14 @@
     <div>
       <form class="contact-form fade-up" novalidate>
         <div class="field-wrap">
-          <label for="f-name">Name <span style="color:#e53e3e">*</span></label>
-          <input id="f-name" name="name" type="text" placeholder="Jane Smith" required>
+          <label for="f-name">Name <span class="req" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input id="f-name" name="name" type="text" placeholder="Jane Smith" aria-describedby="err-f-name" required>
+          <div class="field-error" id="err-f-name" aria-live="polite"></div>
         </div>
         <div class="field-wrap">
-          <label for="f-email">Email <span style="color:#e53e3e">*</span></label>
-          <input id="f-email" name="email" type="email" placeholder="jane@yourbusiness.com" required>
+          <label for="f-email">Email <span class="req" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input id="f-email" name="email" type="email" placeholder="jane@yourbusiness.com" aria-describedby="err-f-email" required>
+          <div class="field-error" id="err-f-email" aria-live="polite"></div>
         </div>
         <div class="field-wrap">
           <label for="f-phone">Phone</label>
@@ -142,27 +159,28 @@
     <span class="section-tag">Step 2 of 2</span>
     <h2 class="section-title">Pick a time <span class="accent">that suits you</span></h2>
     <p class="section-sub" style="margin:0 auto 1.5rem">Thanks, we have your details. Choose a date and time for your 30-minute strategy call. Times show in your own time zone.</p>
+    <p id="booking-error" class="booking-error" role="alert" hidden>We couldn't save your details automatically. Please email them to <a href="mailto:usamaahmed@leadhoudini.com">usamaahmed@leadhoudini.com</a> after you pick a time.</p>
     <div id="calendly-embed" style="min-width:300px;height:720px"></div>
     <div id="booking-done" hidden style="padding:2rem;font-family:var(--font-head);font-weight:800;font-size:1.3rem">✓ You're booked. Check your email for the calendar invite.</div>
   </div>
 </section>
 
-</div>
+</main>
 
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-col footer-brand">
-      <a href="index.html" class="nav-logo">LEAD<span class="logo-accent">HOUDINI</span></a>
+      <a href="/" class="nav-logo">LEAD<span class="logo-accent">HOUDINI</span></a>
       <p>Done-for-you patient acquisition systems for med spas and aesthetic clinics across the United States.</p>
-      <div class="footer-social"><a href="https://www.instagram.com/usamaahmedclinicmarketer/" target="_blank" rel="noopener" aria-label="Leadhoudini on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/profile.php?id=61588510712652" target="_blank" rel="noopener" aria-label="Leadhoudini on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a></div>
+      <div class="footer-social"><a href="https://www.instagram.com/usamaahmedclinicmarketer/" target="_blank" rel="noopener" aria-label="LeadHoudini on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/profile.php?id=61588510712652" target="_blank" rel="noopener" aria-label="LeadHoudini on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a></div>
     </div>
-    <div class="footer-col"><h4>Company</h4><a href="expertise.html">Expertise</a><a href="pricing.html">Pricing</a><a href="framework.html">Our Framework</a><a href="contact.html">Contact</a></div>
-    <div class="footer-col"><h4>Expertise</h4><a href="expertise.html">Meta Ads</a><a href="expertise.html">Google Ads</a><a href="expertise.html">SEO</a><a href="expertise.html">Appointment Settlement</a><a href="expertise.html">Landing Pages</a></div>
-    <div class="footer-col"><h4>Get in Touch</h4><a href="mailto:usamaahmed@leadhoudini.com">usamaahmed@leadhoudini.com</a><a href="contact.html">Book a Call</a><a href="scorecard.html">Free Marketing Scorecard</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="/expertise">Expertise</a><a href="/pricing">Pricing</a><a href="/framework">Our Framework</a><a href="/contact">Contact</a></div>
+    <div class="footer-col"><h4>Expertise</h4><a href="/expertise">Meta Ads</a><a href="/expertise">Google Ads</a><a href="/expertise">SEO</a><a href="/expertise">Appointment Setting</a><a href="/expertise">Landing Pages</a></div>
+    <div class="footer-col"><h4>Get in Touch</h4><a href="mailto:usamaahmed@leadhoudini.com">usamaahmed@leadhoudini.com</a><a href="/contact">Book a Call</a><a href="/scorecard">Free Marketing Scorecard</a></div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">© 2026 Leadhoudini · All rights reserved.</div>
-    <div class="footer-bottom-links"><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+    <div class="footer-copy">© 2026 LeadHoudini · All rights reserved.</div>
+    <div class="footer-bottom-links"><a href="/contact">Contact</a><a href="/privacy">Privacy</a></div>
   </div>
 </footer>
 <script src="script.js"></script>

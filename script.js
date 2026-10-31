@@ -1,20 +1,52 @@
-// ── Leadhoudini — Main Script ─────────────────────────────────────────────
+// ── LeadHoudini — Main Script ─────────────────────────────────────────────
 (function () {
 
+  // ── Tracking IDs ──
+  // Paste your IDs here to switch tracking on. Empty = nothing loads and nothing is sent.
+  const GA4_ID = '';          // e.g. 'G-XXXXXXXXXX'
+  const META_PIXEL_ID = '';   // e.g. '1234567890123456'
+
+  (function loadTracking() {
+    if (GA4_ID) {
+      const g = document.createElement('script');
+      g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+      document.head.appendChild(g);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA4_ID);
+    }
+    if (META_PIXEL_ID) {
+      /* eslint-disable */
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      /* eslint-enable */
+      window.fbq('init', META_PIXEL_ID);
+      window.fbq('track', 'PageView');
+    }
+  })();
+
+  // track('scorecard_complete', {score: 72}) sends to whichever tools are switched on
+  const META_EVENTS = { lead_submit: 'Lead', booking_confirmed: 'Schedule', scorecard_complete: 'CompleteRegistration' };
+  function track(name, params) {
+    try {
+      if (window.gtag) window.gtag('event', name, params || {});
+      if (window.fbq) {
+        if (META_EVENTS[name]) window.fbq('track', META_EVENTS[name], params || {});
+        else window.fbq('trackCustom', name, params || {});
+      }
+    } catch (err) {}
+  }
+
   // ── Google Sheet endpoint ──
-  // Paste your Apps Script Web app URL here (see setup guide). Until then, forms will show an error instead of pretending to send.
   const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwAoftykenc8yqMbUzTlPEKsNJ3i5WF---3ZPJI9UNNZj-0IHZvcJLOxjJ1GcsiMg0g/exec';
 
-  // Paste your Calendly scheduling link here (e.g. https://calendly.com/yourname/strategy-call).
-  // Leave as is to skip the "pick a time" step.
+  // Your Calendly scheduling link
   const CALENDLY_URL = 'https://calendly.com/usamaahmedleadhoudini/30-minutes-call-for-your-clinic';
 
   function sendToSheet(payload) {
-    if (!SHEET_ENDPOINT || SHEET_ENDPOINT.indexOf('PASTE_') === 0) {
-      return Promise.reject(new Error('Form endpoint not configured'));
-    }
     payload.page = location.pathname.replace(/^\//, '') || 'index.html';
-    // text/plain avoids a CORS preflight, which Apps Script does not answer.
+    // text/plain avoids a CORS preflight, which Apps Script does not answer. The response is opaque
+    // (no-cors), so a resolved promise means "sent", not "stored". Apps Script emails you on every save.
     return fetch(SHEET_ENDPOINT, {
       method: 'POST',
       mode: 'no-cors',
@@ -29,17 +61,26 @@
   if (nav) {
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 30);
-    });
+    }, { passive: true });
   }
 
   // ── Mobile menu ──
   const hamburger = document.querySelector('.nav-hamburger');
   const mobileMenu = document.querySelector('.mobile-menu');
   if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-    mobileMenu.querySelectorAll('a').forEach(a =>
-      a.addEventListener('click', () => mobileMenu.classList.remove('open'))
-    );
+    const setMenu = (open) => {
+      mobileMenu.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    hamburger.addEventListener('click', () => {
+      const open = !mobileMenu.classList.contains('open');
+      setMenu(open);
+      if (open) { const first = mobileMenu.querySelector('a'); if (first) first.focus(); }
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { setMenu(false); hamburger.focus(); }
+    });
   }
 
   // ── Fade-up observer ──
@@ -54,6 +95,24 @@
   document.querySelectorAll('.fade-up:not(.visible)').forEach(el => obs.observe(el));
 
 
+  // ── Inline field validation (messages sit under the field and are announced) ──
+  const EMAIL_RE = /^\S+@\S+\.\S+$/;
+  function checkField(el, message, re) {
+    const err = document.getElementById('err-' + el.id);
+    const ok = re ? re.test(el.value.trim()) : !!el.value.trim();
+    el.classList.toggle('invalid', !ok);
+    el.classList.toggle('valid', ok);
+    if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
+    if (err) err.textContent = ok ? '' : message;
+    return ok;
+  }
+  document.querySelectorAll('input[required]').forEach(function (el) {
+    el.addEventListener('blur', function () {
+      if (el.type === 'email') checkField(el, 'Please enter a valid email address.', EMAIL_RE);
+      else checkField(el, 'Please enter your name.');
+    });
+  });
+
   // ══════════════════════════════════════════════════════════════════════════
   //  SCORECARD QUIZ
   // ══════════════════════════════════════════════════════════════════════════
@@ -67,20 +126,71 @@
     let current      = 0;
     let answers      = {};
 
+    const live = document.getElementById('sc-live');
+    const progressWrap = scorecard.querySelector('.sc-progress');
+    let startedTracked = false;
+
+    function setProgress(pct) {
+      if (progressBar) progressBar.style.width = pct + '%';
+      if (progressWrap) progressWrap.setAttribute('aria-valuenow', Math.round(pct));
+    }
+
     function showStep(idx) {
       steps.forEach((s, i) => { s.classList.toggle('active', i === idx); });
-      if (progressBar) progressBar.style.width = ((idx + 1) / (totalQ + 1) * 100) + '%';
+      setProgress((idx + 1) / (totalQ + 1) * 100);
+      if (live) live.textContent = 'Question ' + (idx + 1) + ' of ' + totalQ;
+    }
+
+    // Make each answer a real radio for keyboards and screen readers
+    steps.forEach(function (st) {
+      const group = st.querySelector('.sc-options');
+      const q = st.querySelector('.sc-question');
+      if (group) {
+        group.setAttribute('role', 'radiogroup');
+        if (q) { if (!q.id) q.id = 'q-label-' + st.dataset.q; group.setAttribute('aria-labelledby', q.id); }
+      }
+      const opts = st.querySelectorAll('.sc-option');
+      opts.forEach(function (o, i) {
+        o.setAttribute('role', 'radio');
+        o.setAttribute('aria-checked', 'false');
+        o.tabIndex = i === 0 ? 0 : -1;
+      });
+    });
+
+    function chooseOption(opt) {
+      const step = opt.closest('.sc-step');
+      if (!step) return;
+      step.querySelectorAll('.sc-option').forEach(function (o) {
+        o.classList.remove('selected');
+        o.setAttribute('aria-checked', 'false');
+        o.tabIndex = -1;
+      });
+      opt.classList.add('selected');
+      opt.setAttribute('aria-checked', 'true');
+      opt.tabIndex = 0;
+      answers[step.dataset.q] = parseInt(opt.dataset.val, 10);
+      if (!startedTracked) { startedTracked = true; track('scorecard_start'); }
     }
 
     // Option click
     scorecard.addEventListener('click', function (e) {
       const opt = e.target.closest('.sc-option');
+      if (opt) chooseOption(opt);
+    });
+
+    // Option keyboard: arrows move + select, Space/Enter select
+    scorecard.addEventListener('keydown', function (e) {
+      const opt = e.target.closest && e.target.closest('.sc-option');
       if (!opt) return;
-      const step = opt.closest('.sc-step');
-      if (!step) return;
-      step.querySelectorAll('.sc-option').forEach(o => o.classList.remove('selected'));
-      opt.classList.add('selected');
-      answers[step.dataset.q] = parseInt(opt.dataset.val, 10);
+      const opts = Array.prototype.slice.call(opt.closest('.sc-options').querySelectorAll('.sc-option'));
+      let i = opts.indexOf(opt);
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); chooseOption(opt); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') i = (i + 1) % opts.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') i = (i - 1 + opts.length) % opts.length;
+      else return;
+      e.preventDefault();
+      opts[i].focus();
+      chooseOption(opts[i]);
     });
 
     // Next / Back
@@ -88,8 +198,9 @@
       if (e.target.closest('.sc-next')) {
         const step = steps[current];
         if (!step.querySelector('.sc-option.selected')) {
-          step.querySelector('.sc-options').style.outline = '2px solid #e53e3e';
-          setTimeout(() => step.querySelector('.sc-options').style.outline = '', 1500);
+          step.querySelector('.sc-options').classList.add('sc-needs-answer');
+          setTimeout(() => step.querySelector('.sc-options').classList.remove('sc-needs-answer'), 1500);
+          if (live) live.textContent = 'Please choose an answer to continue';
           return;
         }
         if (current < totalQ - 1) {
@@ -100,7 +211,8 @@
           steps.forEach(s => s.classList.remove('active'));
           if (leadForm) {
             leadForm.classList.add('active');
-            if (progressBar) progressBar.style.width = '90%';
+            setProgress(90);
+            if (live) live.textContent = 'Last step: enter your details to see your score';
           }
         }
       }
@@ -119,15 +231,14 @@
         e.preventDefault();
         const name  = scorecard.querySelector('[name="sc-name"]');
         const email = scorecard.querySelector('[name="sc-email"]');
-        if (!name.value.trim() || !email.value.trim()) {
-          if (!name.value.trim()) name.style.borderColor = '#e53e3e';
-          if (!email.value.trim()) email.style.borderColor = '#e53e3e';
-          return;
-        }
+        const okName = checkField(name, 'Please enter your name.');
+        const okEmail = checkField(email, 'Please enter a valid email address.', EMAIL_RE);
+        if (!okName || !okEmail) { (okName ? email : name).focus(); return; }
 
-        // Calculate score
+        // Calculate score from the questions actually answered
         let total = 0;
-        let maxScore = totalQ * 3; // each question max 3 points
+        let maxScore = Object.keys(answers).length * 3; // each question max 3 points
+        if (maxScore === 0) return;
         Object.values(answers).forEach(v => total += v);
         const pct = Math.round((total / maxScore) * 100);
 
@@ -137,7 +248,8 @@
           results.classList.add('active');
           const numEl = results.querySelector('.sc-score-num');
           if (numEl) numEl.textContent = pct;
-          if (progressBar) progressBar.style.width = '100%';
+          setProgress(100);
+          if (live) live.textContent = 'Your score is ' + pct + ' percent';
 
           // Score label
           const labelEl = results.querySelector('.sc-score-label');
@@ -155,11 +267,11 @@
             const recs = [];
             if ((answers['q1'] || 0) < 2) recs.push('Your online presence needs work. A conversion-focused landing page or website could dramatically increase your lead volume.');
             if ((answers['q2'] || 0) < 2) recs.push('You\'re missing out on high-intent traffic. PPC and Meta Ads can put your business in front of people actively searching for your services.');
-            if ((answers['q3'] || 0) < 2) recs.push('Your social media presence is an untapped channel. Consistent posting builds trust and keeps you top-of-mind with potential customers.');
-            if ((answers['q4'] || 0) < 2) recs.push('Your lead follow-up process has gaps. An appointment settlement system ensures no lead falls through the cracks.');
+            if ((answers['q3'] || 0) < 2) recs.push('Your social media presence is an untapped channel. Consistent posting builds trust and keeps you top-of-mind with potential patients.');
+            if ((answers['q4'] || 0) < 2) recs.push('Your lead follow-up process has gaps. An appointment setting system ensures no lead falls through the cracks.');
             if ((answers['q5'] || 0) < 2) recs.push('You\'re not tracking marketing ROI effectively. Without data, you can\'t optimize spend or scale what works.');
             if ((answers['q6'] || 0) < 2) recs.push('Your reviews and reputation need attention. 90% of consumers check reviews before choosing a local service provider.');
-            if ((answers['q7'] || 0) < 2) recs.push('You don\'t have a system to re-engage past customers. Repeat business is the most profitable kind.');
+            if ((answers['q7'] || 0) < 2) recs.push('You don\'t have a system to re-engage past patients. Repeat business is the most profitable kind.');
             if ((answers['q8'] || 0) < 2) recs.push('Your website isn\'t optimized for mobile. Over 70% of local searches happen on phones.');
             if (recs.length === 0) recs.push('Your marketing is in great shape! Let\'s talk about scaling to the next level.');
             recs.forEach(r => {
@@ -183,8 +295,10 @@
         });
         const labelNow = results && results.querySelector('.sc-score-label');
         // Remember their details so the Book a Call step can skip re-typing them
+        track('scorecard_complete', { score: pct });
         try {
           localStorage.setItem('lh_lead', JSON.stringify({
+            ts: Date.now(),
             name: name.value.trim(),
             email: email.value.trim(),
             phone: (scorecard.querySelector('[name="sc-phone"]') || {}).value || '',
@@ -211,28 +325,38 @@
 
 
   // ── Step 2: Calendly inline booking, then record the booking in the sheet ──
+  // Calendly sends one message when a slot is booked. Registered once; only trusted from calendly.com.
+  let bookingWho = null;
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com') return;
+    if (!e.data || e.data.event !== 'calendly.event_scheduled' || !bookingWho) return;
+    const who = bookingWho;
+    bookingWho = null;
+    const p = e.data.payload || {};
+    sendToSheet({
+      type: 'booking',
+      email: who.email,
+      name: who.name,
+      eventUri: (p.event || {}).uri || '',
+      inviteeUri: (p.invitee || {}).uri || ''
+    }).catch(function (err) { console.error('Booking not saved:', err); });
+    track('booking_confirmed');
+    try { localStorage.removeItem('lh_lead'); } catch (err) {}
+    const embedEl = document.getElementById('calendly-embed');
+    const done = document.getElementById('booking-done');
+    if (embedEl) embedEl.hidden = true;
+    if (done) done.hidden = false;
+  });
+
   function showBooking(name, email) {
     const step = document.getElementById('booking-step');
     const embed = document.getElementById('calendly-embed');
-    const formSection = document.querySelector('.contact-layout').closest('section');
+    const formSection = contactForm ? contactForm.closest('section') : null;
     if (!step || !embed) return;
-    formSection.hidden = true;
+    if (formSection) formSection.hidden = true;
     step.hidden = false;
+    bookingWho = { name: name, email: email };
     window.scrollTo({ top: step.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
-
-    window.addEventListener('message', function (e) {
-      if (!e.data || e.data.event !== 'calendly.event_scheduled') return;
-      const p = e.data.payload || {};
-      sendToSheet({
-        type: 'booking',
-        email: email,
-        name: name,
-        eventUri: (p.event || {}).uri || '',
-        inviteeUri: (p.invitee || {}).uri || ''
-      }).catch(function (err) { console.error('Booking not saved:', err); });
-      embed.hidden = true;
-      document.getElementById('booking-done').hidden = false;
-    });
 
     embed.innerHTML = '<div style="padding:3rem 0;color:var(--muted)">Loading calendar…</div>';
     loadCalendly().then(function () {
@@ -266,7 +390,7 @@
     });
     return calendlyPromise;
   }
-  if (document.querySelector('.contact-form') && CALENDLY_URL.indexOf('PASTE_') !== 0) {
+  if (document.querySelector('.contact-form')) {
     ['https://calendly.com', 'https://assets.calendly.com'].forEach(function (h) {
       const l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; l.crossOrigin = ''; document.head.appendChild(l);
     });
@@ -280,18 +404,11 @@
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      const btn = contactForm.querySelector('button[type="submit"]');
-      const orig = btn.textContent;
       const nameEl = contactForm.querySelector('[name="name"]');
       const emailEl = contactForm.querySelector('[name="email"]');
-      [nameEl, emailEl].forEach(function (el) { el.style.borderColor = ''; });
-      if (!nameEl.value.trim() || !/^\S+@\S+\.\S+$/.test(emailEl.value.trim())) {
-        if (!nameEl.value.trim()) nameEl.style.borderColor = '#e53e3e';
-        if (!/^\S+@\S+\.\S+$/.test(emailEl.value.trim())) emailEl.style.borderColor = '#e53e3e';
-        btn.textContent = 'Please add your name and a valid email';
-        setTimeout(function () { btn.textContent = orig; }, 2500);
-        return;
-      }
+      const okName = checkField(nameEl, 'Please enter your name.');
+      const okEmail = checkField(emailEl, 'Please enter a valid email address.', EMAIL_RE);
+      if (!okName || !okEmail) { (okName ? emailEl : nameEl).focus(); return; }
 
       // Every field: label text -> value, so each form question gets its own column in the sheet
       const qa = [];
@@ -314,29 +431,16 @@
         qa: qa
       };
 
-      // With Calendly configured: open the calendar instantly and save the lead in the background
-      if (CALENDLY_URL.indexOf('PASTE_') !== 0) {
-        showBooking(payload.name, payload.email);
-        sendToSheet(payload).catch(function (err) { console.error('Lead not saved:', err); });
-        contactForm.reset();
-        return;
-      }
-
-      btn.textContent = 'Sending…';
-      btn.disabled = true;
+      // Open the calendar instantly and save the lead in the background.
+      // The form is only cleared once the send has gone out; if it fails, say so.
+      showBooking(payload.name, payload.email);
+      track('lead_submit');
       sendToSheet(payload).then(function () {
-        btn.textContent = '✓ Sent! We\'ll be in touch.';
-        btn.style.background = '#14B87A';
         contactForm.reset();
-      }).catch(function () {
-        btn.textContent = 'Could not send. Please email usamaahmed@leadhoudini.com';
-        btn.style.background = '#e53e3e';
-      }).then(function () {
-        setTimeout(function () {
-          btn.textContent = orig;
-          btn.style.background = '';
-          btn.disabled = false;
-        }, 4000);
+      }).catch(function (err) {
+        console.error('Lead not saved:', err);
+        const note = document.getElementById('booking-error');
+        if (note) note.hidden = false;
       });
     });
   }
@@ -345,6 +449,11 @@
   if (contactForm) {
     let lead = null;
     try { lead = JSON.parse(localStorage.getItem('lh_lead') || 'null'); } catch (err) {}
+    // Saved details expire after 7 days so a shared computer never shows someone else's name
+    if (lead && (!lead.ts || Date.now() - lead.ts > 7 * 24 * 3600 * 1000)) {
+      try { localStorage.removeItem('lh_lead'); } catch (err) {}
+      lead = null;
+    }
     if (lead && lead.name && lead.email) {
       [['name', lead.name], ['email', lead.email], ['phone', lead.phone], ['business', lead.business]].forEach(function (p) {
         const el = contactForm.querySelector('[name="' + p[0] + '"]');
