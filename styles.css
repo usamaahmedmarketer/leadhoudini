@@ -80,7 +80,7 @@ h2.section-title .accent{color:var(--purple);background:linear-gradient(135deg,v
 @keyframes orbDrift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(4%,-3%) scale(1.08)}66%{transform:translate(-3%,4%) scale(.95)}}
 .hero-inner{max-width:1240px;margin:0 auto;position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;perspective:1400px}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:14px;color:rgba(255,255,255,.85);margin-bottom:1.5rem;font-weight:500}
-h1.hero-title{font-family:var(--font-head);font-size:clamp(2.8rem,6vw,5.4rem);font-weight:800;line-height:1.02;letter-spacing:-2.5px;margin-bottom:2.25rem;color:#fff}
+h1.hero-title{font-family:var(--font-head);font-size:clamp(2.6rem,5vw,4.6rem);font-weight:800;line-height:1.02;letter-spacing:-2.5px;margin-bottom:2.25rem;color:#fff}
 .hero-title .accent{color:#A8E8FF}
 .hero-sub{font-size:1.1rem;color:rgba(255,255,255,.82);max-width:520px;margin-bottom:2.5rem;line-height:1.7;font-weight:400}
 .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
@@ -442,3 +442,58 @@ h2.section-title .accent,.fw-num{background-size:200% 100%;animation:shimmer 7s 
 .sc-option:focus-visible{outline:2px solid var(--orange-deep);outline-offset:2px}
 .booking-error{background:#FFF1F1;border:1px solid #F5C2C2;color:#8a1f1f;border-radius:12px;padding:.9rem 1.1rem;font-size:14px;margin-bottom:1rem}
 .booking-error[hidden]{display:none}
+
+/* Single niche card: centre it instead of leaving half the grid empty */
+.ind-grid:has(> .ind-card:only-child){grid-template-columns:1fr;max-width:640px}
+/* Phones: headline and audit button first, decorative visual after and smaller */
+@media(max-width:660px){
+  .hero-visual{order:1;min-height:170px}
+  .hero-blob{max-width:170px}
+}
+/* Phones: shorter homepage. Full detail stays on /framework and /expertise. */
+@media(max-width:660px){
+  .framework-section .fw-items,
+  .services-preview .svc-desc,
+  .stats-strip{display:none}
+  .why-grid{grid-template-columns:1fr 1fr;gap:.75rem}
+  .why-card .why-desc{display:none}
+}
+@media(max-width:660px){
+  footer.site-footer{padding-top:56px}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:1.5rem 1rem}
+  .footer-inner .footer-brand{grid-column:1 / -1}
+  .fw-card{padding:1.25rem 1.1rem}
+  .svc-card{padding-top:1.25rem;padding-bottom:1.25rem}
+}
+
+/* ═══ How We Work ═══ */
+.hw-steps{display:flex;flex-direction:column;gap:1.25rem}
+.hw-step{display:flex;gap:1.25rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.5rem}
+.hw-num{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--orange));color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800}
+.hw-when{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange);margin-bottom:.25rem}
+.hw-title{font-family:var(--font-head);font-weight:800;font-size:1.1rem;margin-bottom:.35rem}
+.hw-desc{color:var(--muted);font-size:15px;line-height:1.7}
+.hw-audit{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.hw-find{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.hw-find-tag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange)}
+.hw-find-title{font-family:var(--font-head);font-weight:800;font-size:1.05rem;line-height:1.35}
+.hw-find-desc{color:var(--muted);font-size:14px;line-height:1.7;flex:1}
+.hw-fix{font-size:14px;line-height:1.6;background:var(--bg-soft);border-radius:10px;padding:.75rem .9rem}
+.hw-note{color:var(--muted);font-size:14px;line-height:1.7;text-align:center;margin-top:1.5rem}
+.hw-two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.hw-box{background:var(--bg-soft);border-radius:var(--radius-lg);padding:1.75rem}
+.hw-box-title{font-family:var(--font-head);font-weight:800;font-size:1.2rem;margin-bottom:1rem}
+.hw-list{margin:0;padding-left:1.1rem;color:var(--muted);font-size:15px;line-height:1.8}
+.hw-faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin-bottom:.75rem}
+.hw-faq summary{font-family:var(--font-head);font-weight:800;cursor:pointer}
+.hw-faq details p{color:var(--muted);font-size:15px;line-height:1.7;margin:.75rem 0 0}
+@media(max-width:860px){.hw-audit,.hw-two{grid-template-columns:1fr}.hw-step{padding:1.25rem}}
+
+/* ═══ Pricing draft ═══ */
+.draft-banner{position:relative;z-index:5;background:#FEF3C7;color:#78350F;border-bottom:1px solid #F59E0B;padding:12px 5%;text-align:center;font-size:14px;font-weight:600;margin-top:96px}
+.founding{max-width:900px;margin:0 auto 3rem;text-align:center;border:2px solid var(--orange);border-radius:var(--radius-lg);padding:2rem 1.5rem;background:var(--bg-soft)}
+.founding-tag{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:.5rem}
+.founding-title{font-family:var(--font-head);font-weight:800;font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin-bottom:.75rem}
+.founding-desc{color:var(--muted);font-size:15px;line-height:1.7;max-width:680px;margin:0 auto 1.5rem}
+.pricing-3 em{font-style:normal;font-weight:700}
+.pricing-3 .price-card.featured .price-features{grid-template-columns:1fr}
