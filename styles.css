@@ -512,3 +512,12 @@ h2.section-title .accent,.fw-num{background-size:200% 100%;animation:shimmer 7s 
 .rs-shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block}
 .rs-shot figcaption{font-size:12px;color:var(--muted);margin-top:.4rem}
 @media(max-width:860px){.rs-grid{grid-template-columns:1fr}}
+.rs-home{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.rs-home .rs-stat{padding:1.5rem 1rem}
+.rs-home .rs-num{font-size:2rem;color:var(--ink)}
+.rs-home .rs-lbl{font-size:14px;line-height:1.5;margin-top:.35rem}
+@media(max-width:760px){.rs-home{grid-template-columns:1fr}}
+.nav-links a{white-space:nowrap}
+@media(max-width:1280px){.nav-links a{padding:.6rem .7rem;font-size:13.5px}.nav-cta{white-space:nowrap}}
+@media(max-width:1180px){.nav-links li:has(a[href="/scorecard"]){display:none}}
+@media(max-width:960px){.nav-links,.nav-cta{display:none}.nav-hamburger{display:flex}}
