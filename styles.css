@@ -497,3 +497,27 @@ h2.section-title .accent,.fw-num{background-size:200% 100%;animation:shimmer 7s 
 .founding-desc{color:var(--muted);font-size:15px;line-height:1.7;max-width:680px;margin:0 auto 1.5rem}
 .pricing-3 em{font-style:normal;font-weight:700}
 .pricing-3 .price-card.featured .price-features{grid-template-columns:1fr}
+
+/* ═══ Results ═══ */
+.rs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.rs-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.5rem;display:flex;flex-direction:column;gap:.5rem}
+.rs-tag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange)}
+.rs-title{font-family:var(--font-head);font-weight:800;font-size:1.2rem;line-height:1.3}
+.rs-period{font-size:13px;color:var(--muted)}
+.rs-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.75rem 0}
+.rs-stat{background:var(--bg-soft);border-radius:10px;padding:.75rem .5rem;text-align:center}
+.rs-num{font-family:var(--font-head);font-weight:800;font-size:1.25rem}
+.rs-lbl{font-size:12px;color:var(--muted)}
+.rs-shot{margin:0}
+.rs-shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block}
+.rs-shot figcaption{font-size:12px;color:var(--muted);margin-top:.4rem}
+@media(max-width:860px){.rs-grid{grid-template-columns:1fr}}
+.rs-home{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.rs-home .rs-stat{padding:1.5rem 1rem}
+.rs-home .rs-num{font-size:2rem;color:var(--ink)}
+.rs-home .rs-lbl{font-size:14px;line-height:1.5;margin-top:.35rem}
+@media(max-width:760px){.rs-home{grid-template-columns:1fr}}
+.nav-links a{white-space:nowrap}
+@media(max-width:1280px){.nav-links a{padding:.6rem .7rem;font-size:13.5px}.nav-cta{white-space:nowrap}}
+@media(max-width:1180px){.nav-links li:has(a[href="/scorecard"]){display:none}}
+@media(max-width:960px){.nav-links,.nav-cta{display:none}.nav-hamburger{display:flex}}
